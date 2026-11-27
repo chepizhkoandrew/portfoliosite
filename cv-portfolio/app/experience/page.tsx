@@ -437,6 +437,7 @@ export default function ExperiencePage() {
                   objectFit: 'cover',
                   objectPosition: 'center 42%',
                   transform: 'scale(1.15)',
+                  transformOrigin: 'center top',
                   WebkitMaskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
                   maskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
                 }}

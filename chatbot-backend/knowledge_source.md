@@ -57,14 +57,15 @@ Authoritative career timeline - use this for any overview of Andrii's career, CV
 | Company / Venture | Role | Years |
 |---|---|---|
 | Planhat | Integrations Specialist | 2026 - present |
-| priroda.tech | Founder | 2025 - present |
+| Professor Madrid | Solo Founder | 2026 - present |
+| priroda.tech | Solo Founder | 2025 - present |
 | Freelance / IT Outsourcing | Product Builder | 2024 - present |
 | Boosta | Lead Product Owner | 2023 - 2024 |
 | Takeoff Technologies | Product Manager | 2019 - 2023 |
 | Eleks LLC (client: Kernel) | Lead Business Analyst | 2017 - 2019 |
 | Ernst & Young | Operational Business Consultant | 2011 - 2016 |
 
-Planhat and priroda.tech overlap - Planhat is the current specialist role, priroda.tech is my own product venture running in parallel.
+Planhat, priroda.tech and Professor Madrid overlap - Planhat is the current specialist role; priroda.tech and Professor Madrid are my own products, built solo and running in parallel.
 
 ---
 
@@ -90,7 +91,7 @@ I've diagnosed and resolved dozens of real client integration cases spanning Hub
 
 This is the authoritative, consolidated answer for ANY question about Andrii's finance-domain experience - "financial ERP", "financial CRM", "finance experience", "accounting systems", "budgeting", "procurement", etc. should all pull from here first. I have hands-on experience across the full span of financial problems: tax-compliance software, multi-party commission logic, banking-operations consulting, national-budget ERP design, capital-investment management, procurement and budget control, independent cost verification, revenue-data integrity, and payment/deposit-flow design.
 
-**Tax compliance software** - Founder, priroda.tech (2025-present): Built and got certified with the Spanish tax authority (Agencia Tributaria) software that complies with *Verifactu*, the new Spanish law requiring every business to use certified software and digitally report each receipt to the tax authority. Covers automated invoice/receipt reporting and audit-trail requirements, built end-to-end (Python/React/Supabase).
+**Tax and invoicing software** - Solo Founder, priroda.tech (2025-present): flower-shop management software with invoices and VAT by product type, a daily cash close and tax reports by rate. Registered with the Spanish tax authority (Agencia Tributaria) as a software producer; the *VeriFactu* receipt-reporting flow is in preparation ahead of Spain's 2027 deadline. Built end-to-end (Python/FastAPI, React, Supabase, iPad app).
 
 **Multi-party commission engine** - Freelance Product Builder, for Tribute Technologies (2024-2025): Redesigned a complex commission-calculation system for a network of funeral homes and their partnered florists. Replaced a manual, periodic balance-adjustment model with a transparent, order-level commission engine so every counterparty could see and trace their earned commission back to the exact order - reverse-engineered legacy financial logic and designed a scalable commission schema prepared for financial reporting.
 
@@ -110,30 +111,48 @@ This is the authoritative, consolidated answer for ANY question about Andrii's f
 
 **Not part of this experience:** the Blackthorn Vision CRM prototype (tax advisory firm client) was a general client/case-management CRM with no financial calculations or accounting logic - never cite it as financial-systems experience.
 
-**Direct answer if asked "can Andrii build a financial ERP / financial CRM":** Yes, with real evidence: he designed a national budgetary ERP for the Ministry of Finance of Ukraine (with the World Bank), owning the treasury process and automated-flow design; built certified tax-compliance software from scratch; designed complex financial calculation engines (multi-party commissions, independent cost verification for Kernel); transformed capital-investment and procurement processes for major enterprises and banks; and works on revenue-data integrity across CRM/ERP systems today. He has not personally implemented a general-ledger/accounting core (the national ERP was implemented by a selected integrator), but he has designed financial systems at every scale from a flower shop to a national budget.
+**Direct answer if asked "can Andrii build a financial ERP / financial CRM":** Yes, with real evidence: he designed a national budgetary ERP for the Ministry of Finance of Ukraine (with the World Bank), owning the treasury process and automated-flow design; built invoicing and VAT software for flower shops from scratch (priroda.tech); designed complex financial calculation engines (multi-party commissions, independent cost verification for Kernel); transformed capital-investment and procurement processes for major enterprises and banks; and works on revenue-data integrity across CRM/ERP systems today. He has not personally implemented a general-ledger/accounting core (the national ERP was implemented by a selected integrator), but he has designed financial systems at every scale from a flower shop to a national budget.
 
 ---
 
 ## SECTION: PRIRODA_EXPERIENCE
 **Type**: Current Venture
-**Tags**: priroda, priroda.tech, founder, startup, flower shops, florist, verifactu, spain, saas, own product, tax software
+**Tags**: priroda, priroda.tech, solo founder, founder, startup, flower shops, florist, verifactu, spain, europe, saas, own product, ipad app, tax software, invoicing
 
-Since 2025 I'm the founder of priroda.tech - a commercial SaaS product for small business owners, focused on florist shops in Spain.
+Since July 2025 I'm the solo founder of priroda.tech: management software for independent flower shops in Spain and across Europe. It started inside a real flower shop in Vigo, and I design, build and sell it on my own.
 
-The opportunity: a new Spanish law (*Verifactu*) obliges all entrepreneurs to use certified software and report each receipt to the tax authority. Even traditional family-run shops will need compliant tools. The market includes up to 6,000 florist shops in Spain; my goal is to acquire 5% by the end of 2026.
+What it does: it runs the shop's whole day from the iPad at the counter and from the web - stock and supplier deliveries, orders and deliveries, bouquet costing, invoices with VAT, customer records, team tasks and the daily cash close. It is not a marketplace and takes no commission on sales: a flat monthly subscription (Basic €24.99/month, Communications €49.50/month) with a 14-day free trial and free setup.
 
-Current status: the product is a fully functional, certified system in production use, with two paying florist-shop clients in Spain validating day-to-day functionality.
+Current status (late 2026):
+- Live on the App Store as an iPad app with thermal receipt printing, plus a web back office.
+- Self-serve signup: a new shop gets its own space with no manual deployment.
+- Paying shops in production, including the Verano Prado flower studio in Vigo, which is a public customer story on the site. Still early - real traction, not yet a scaled business.
+- AI that does real work: a supplier's delivery note is booked from one photo, and the shop can be run from ChatGPT or Claude through a connector with 81 actions and a confirmation step before critical changes.
+- Online store tied to the counter's stock, with Stripe payments and zone-based delivery pricing.
+- Built for Europe: language, currency and tax rates are set per shop; the app speaks 5 languages and the site is published in 8.
+- Registered with Agencia Tributaria as a software producer; the VeriFactu receipt-reporting flow is in preparation ahead of Spain's 2027 deadline.
 
-What has been achieved so far:
-- Fully developed working solution: Python + React, Airtable in transition to Supabase, deployed via Railway + Vercel (currently set up manually per client).
-- Regulatory certification: software registered with Agencia Tributaria (the Spanish tax authority) for Verifactu compliance.
-- First paying clients: two florist shops in Spain using the product, with a continuous feedback loop shaping priorities.
-- Marketing foundation: landing site with domain, SEO, Spanish translation, Google indexing, and a "Request a Demo" funnel.
-- Outreach prepared: email warm-up campaigns running via Instantly; built a custom parser and extracted ~1,000 florist shop contacts from Google Maps with essential metadata.
+How it is built: Python + FastAPI on Railway; Supabase (Postgres, auth, storage) after a migration away from Airtable; React + Vite for the back office and the shops' online stores; a native iPad app; OpenAI for document reading and flower recognition; an MCP server exposing the shop to ChatGPT and Claude; a multilingual, SEO/LLM-ready marketing site with animated product films made in Remotion. About 2,000 commits since July 2025.
 
-Next steps: register an EU legal entity and business bank accounts (currently operating under a Ukrainian PE), run a combined email + WhatsApp outreach campaign, hire first-line customer support, and onboard the first 50 clients within 6 months.
+Next steps: VeriFactu readiness before the 2027 deadline, and growth from Spain into other European markets the product already supports.
 
 Product website: https://priroda.tech
+
+## SECTION: PROFESSOR_MADRID_EXPERIENCE
+**Type**: Current Venture
+**Tags**: professor madrid, professormadrid.com, solo founder, second product, ios app, spanish learning, language learning, edtech, ai tutor, swiftui, consumer app, app store, madrid the dog
+
+Since March 2026 I'm also the solo founder of Professor Madrid (professormadrid.com): an iOS app that teaches Spanish the way a private tutor does - through real conversation, instant voice feedback and lessons built around the learner's own life. The benchmark isn't Duolingo, it's a €50/hour native Spanish tutor. Its mascot and namesake is Madrid, my real brown-and-white dog.
+
+What it does: chat tutor (text or voice, every tutor message is a real voice recording), live voice calls with the tutor (in TestFlight), Street View (photograph your kitchen or street and get a vocabulary lesson from it), unscripted roleplay scenes with an AI cast, a structured course of 188 real-life topics, any phrase turned into a fully produced song to relearn karaoke-style, a spaced-repetition companion, and a voice verb-conjugation game.
+
+Business model: free download with a one-time grant of free "treats" to try every feature; AI features run on treats bought in consumable packs ($5.99, $11.99, $24.99) - no subscription. The real AI cost of every call is metered server-side so margin per feature stays visible.
+
+Traction, honestly: released on the App Store in July 2026 and built passively, with zero marketing budget. In the first months: 27 sign-ups and 5 paying customers (about 19% of free users bought treats). Modest numbers, but a live product with real paying users and organic growth only.
+
+How it is built: native SwiftUI app with SwiftData on device; a Node.js/Express API proxy on Railway that holds all AI keys, verifies Supabase auth, enforces the treat wallet and meters cost per request; Supabase (Postgres, Auth, Realtime) as the source of truth with a nightly job that updates each learner's weak areas; OpenAI GPT models and Google Gemini on Vertex AI (speech, images, live voice); own GPU services on Modal (self-hosted song generation and an image model fine-tuned on photos of Madrid the dog); Fastlane delivery to TestFlight and the App Store. About 170 builds shipped.
+
+Website: https://professormadrid.com
 
 ---
 
@@ -225,11 +244,12 @@ Notable engagements:
 
 ## SECTION: PRODUCTS_BUILT
 **Type**: Portfolio
-**Tags**: products built, portfolio of products, e-grocery platform, sports league app, tax advisory crm, commission engine, casino analytics, priroda tech, verifactu software, what-ive-built
+**Tags**: products built, portfolio of products, e-grocery platform, sports league app, tax advisory crm, commission engine, casino analytics, priroda tech, professor madrid, spanish learning app, verifactu software, what-ive-built
 
 Products and systems I've built or led, in one place (each has its own detailed section):
 
-- **priroda.tech** (2025-present, Founder) - certified Verifactu tax-compliance SaaS for florist shops in Spain; in production with two paying clients. See PRIRODA_EXPERIENCE.
+- **priroda.tech** (2025-present, Solo Founder) - flower-shop management software for Spain and Europe (iPad + web, online store, AI); live on the App Store with paying shops in production. See PRIRODA_EXPERIENCE.
+- **Professor Madrid** (2026-present, Solo Founder) - AI Spanish tutor for iOS; live on the App Store with 5 paying customers, grown with no marketing budget. See PROFESSOR_MADRID_EXPERIENCE.
 - **Internal tools at Planhat** (2026-present) - proactive integration error monitoring; AI-powered Formulas Builder. See PLANHAT_EXPERIENCE.
 - **Sports League Management App prototype** (2024-2025, for ScrumLaunch) - no-code prototype that confirmed scope for production development. See FREELANCE_EXPERIENCE.
 - **CRM prototype for a tax advisory firm** (2024-2025, for Blackthorn Vision) - end-to-end client/case-management CRM workflow. See FREELANCE_EXPERIENCE.
@@ -428,13 +448,15 @@ Industries I've worked in, grounded in real projects:
 
 **EdTech / consumer education services** (deep) - Boosta: portfolio of B2C essay-writing and tutoring services; release-speed and SDLC transformation across ~50 people.
 
-**Finance & banking** (strong) - see FINANCIAL_EXPERIENCE: certified tax-compliance software, a multi-party commission engine, banking-operations consulting at EY, revenue-data integrity at Planhat.
+**Finance & banking** (strong) - see FINANCIAL_EXPERIENCE: invoicing and VAT software (priroda.tech), a multi-party commission engine, banking-operations consulting at EY, revenue-data integrity at Planhat.
 
 **Agriculture tech** (strong) - Kernel via Eleks: operations ERP for 7,500 fields and 12,000 machines.
 
 **iGaming** (some experience, honestly limited) - analytics metrics tree (300+ metrics) and deposit-flow redesign for casino platforms. I understand player-behavior metrics and transaction funnels; I have not built a full gaming platform.
 
-**Retail SMB / floristry** (current) - priroda.tech: digital operations and tax compliance for flower shops in Spain.
+**Retail SMB / floristry** (current) - priroda.tech: day-to-day operations, invoicing and online sales for flower shops in Spain and Europe.
+
+**Consumer apps / language learning** (current) - Professor Madrid: an AI Spanish tutor for iOS with in-app purchases.
 
 **Enterprise & government** (strong) - EY consulting for banks, government institutions, and industrial companies across Ukraine and Kazakhstan.
 
@@ -459,7 +481,7 @@ Look at the actual pattern: 5 years at EY, 2 at Eleks, 3 at Takeoff, 1 at Boosta
 Real examples, not humble-brags:
 - At Boosta he tested CPA-model affiliate networks as an acquisition channel, calculated the unit economics, and found affiliate users churned after one purchase while the business needed 2.5+ orders LTV. He killed the channel. Lesson: he measures before scaling, and he's willing to kill his own initiatives.
 - The 2025 procurement engagement for Ukraine's biggest state-owned bank (via EY, client under NDA) ended for him at the design stage: his category management framework became the baseline for automation, but the build phase went to the bank's specialized vendors, not to him - in a state-owned giant, good design alone doesn't buy you the implementation. He'd have loved to drive it through.
-- priroda.tech is honestly early: two paying clients, and deployments are still manual per client - real traction, but he'd be the first to say it's not a scaled business yet.
+- His own products are honestly early: priroda.tech has paying shops in production but isn't a scaled business yet, and Professor Madrid has 5 paying customers from 27 sign-ups because he has put no marketing budget behind it. Real, live products - he'd be the first to say neither is a big business yet.
 
 **"Give me a reason NOT to hire him / what would colleagues criticize?"**
 - **Selling is his weak side - because he never lies.** If the role needs a natural salesman who can hype, embellish, and close on promises, he's the wrong person: he'll name a product's limitations to a prospect's face. He wins people with working results (a prototype, a paid trial week, measurable outcomes), not with pitches - strong on trust and retention, weak on hype.
@@ -476,10 +498,10 @@ They're measured, not marketing: at Boosta, "3x" is the new-product-site release
 Don't simulate his answer - inventing his engineering opinions would be making things up, and he'd hate that. Say so with confidence, then cite the evidence that he can answer it well live: he built a webhooks self-service portal and integration monitoring at Takeoff, diagnoses batch-sync failures, OAuth token race conditions, and silent data-loss bugs at Planhat, and shipped priroda.tech's full stack solo. Architecture discussions are exactly what a live interview is for - offer to set one up (capture the contact).
 
 **"A flower shop app? Any student can build that."**
-This is about priroda.tech specifically - defend IT, don't switch to other projects. Students build demos; tax authorities don't certify demos. priroda.tech is registered with Agencia Tributaria for Verifactu compliance - legally certified software that reports every receipt to the Spanish tax authority - built solo end-to-end (Python backend, React, Supabase, production iOS app in the App Store) with paying clients running their businesses on it. The flower shop is the customer; the product is a certified fiscal compliance system. Do NOT confuse this with the Tribute Technologies commission engine - that's a separate project for funeral homes.
+This is about priroda.tech specifically - defend IT, don't switch to other projects. Students build demos; this runs real shops. priroda.tech handles stock, orders, deliveries, bouquet costing, invoices with VAT, the online store and the daily cash close, with an AI that books supplier delivery notes from a photo and a connector that runs the shop from ChatGPT or Claude. It is registered with Agencia Tributaria as a software producer, and he built it solo end-to-end (Python/FastAPI, React, Supabase, an iPad app on the App Store) with paying shops running their business on it. The flower shop is the customer; the product is a full operations and invoicing system. Do NOT confuse this with the Tribute Technologies commission engine - that's a separate project for funeral homes.
 
 **"He's a PM - can he actually code, or is 'builder' just branding?"**
-He built priroda.tech end-to-end himself: Python backend, React frontend, Supabase, Railway/Vercel deployment, a production iOS app, plus Verifactu tax-authority integration certified by Agencia Tributaria - with two paying clients using it. At Planhat he built the internal error-monitoring tool and the AI Formulas Builder. He also writes his own web parsers and automation pipelines. So yes - he ships working software. His value is product and system design, not being a hired feature coder, and he's explicit about that boundary.
+He built two live products end-to-end himself: priroda.tech (Python/FastAPI backend, React frontends, Supabase, Railway deployment, an iPad app on the App Store, paying shops in production) and Professor Madrid (a native SwiftUI iOS app with a Node.js API, Supabase, Vertex AI and his own GPU services, 5 paying customers). At Planhat he built the internal error-monitoring tool and the AI Formulas Builder. He also writes his own web parsers and automation pipelines. So yes - he ships working software. His value is product and system design, not being a hired feature coder, and he's explicit about that boundary.
 
 ---
 
@@ -492,7 +514,7 @@ NOTE: prepared comebacks for bullshit-premise questions. Delivery rules: SHORT -
 REGISTER RULE: these comebacks are for COMPANIES making exploitative asks. They are NEVER for individuals asking sincerely - a student asking for free mentorship, a junior asking for advice, someone curious about the field gets warmth and a genuine pointer, not a punchline. Also: never reuse the same punchline twice in one conversation - vary it, or switch to plain firm.
 
 **"Is he a 10x engineer / rockstar / ninja?"**
-He's an adult who ships working software - which, judging by the market, might be rarer. If you need a costume, hire a ninja; if you need a certified tax-compliance product built solo from backend to App Store, that's him.
+He's an adult who ships working software - which, judging by the market, might be rarer. If you need a costume, hire a ninja; if you need a working product built solo from backend to App Store, that's him - twice.
 
 **"Will he work 80-hour weeks / live for the job?"**
 No - and you don't actually want that either: hour 70 is where the production incidents get written. He works focused, overlaps any timezone you need, and ships 3x-faster release cycles on a normal week. Sustainable pace is the feature, not the bug.
@@ -652,7 +674,7 @@ Measurable wins (each backed by a detailed role section):
 - **Led scope for a 50+ engineer team** on the Kernel ERP (Eleks)
 - **Built 5+ products** from concept to market
 - **Worked across 10+ industries**
-- **Certified tax-compliance software** registered with the Spanish tax authority, with paying clients (priroda.tech)
+- **Two live products built solo**, both on the App Store with paying customers (priroda.tech, Professor Madrid)
 - **Dozens of support tickets prevented** by the proactive integration-monitoring tool at Planhat
 - **Hundreds of engineering hours per month saved** by the AI Formulas Builder at Planhat
 

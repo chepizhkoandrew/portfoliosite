@@ -46,7 +46,14 @@ def parse_knowledge_source(filepath: str) -> list:
     return sections
 
 def generate_embedding(text: str) -> list:
-    """Generate embedding for text using Gemini."""
+    """Generate embedding for text: Vertex AI first (same model and size the
+    live search uses), falling back to the Gemini API key."""
+    import vertex_gemini
+    if vertex_gemini.is_configured():
+        values = vertex_gemini.embed(text)
+        if values:
+            return values
+        logger.warning("⚠️  Vertex embedding failed - falling back to Gemini API key")
     try:
         result = genai.embed_content(model='models/gemini-embedding-001', content=text, output_dimensionality=768)
         return result['embedding']

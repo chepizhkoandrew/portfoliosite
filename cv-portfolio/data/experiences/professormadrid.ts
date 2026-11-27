@@ -9,7 +9,7 @@
 export const professormadridExperience = {
   id: 'professormadrid',
   slug: 'professormadrid',
-  title: 'Product Founder',
+  title: 'Solo Founder',
   company: 'Professor Madrid',
   companyUrl: 'https://professormadrid.com',
   appStoreUrl: 'https://apps.apple.com/app/id6782026883',

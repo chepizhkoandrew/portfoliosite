@@ -49,7 +49,7 @@ export const experiences: Experience[] = [
   },
   {
     id: 'myproduct',
-    title: 'Startup Founder',
+    title: 'Solo Founder',
     company: 'priroda.tech',
     startYear: 2025,
     endYear: null,
@@ -66,7 +66,7 @@ export const experiences: Experience[] = [
   },
   {
     id: 'professormadrid',
-    title: 'Product Founder',
+    title: 'Solo Founder',
     company: 'Professor Madrid',
     startYear: 2026,
     endYear: null,

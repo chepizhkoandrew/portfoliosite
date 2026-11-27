@@ -1,7 +1,7 @@
 export const myproductExperience = {
   id: 'myproduct',
   slug: 'myproduct',
-  title: 'Startup Founder',
+  title: 'Solo Founder',
   company: 'priroda.tech',
   startYear: 2025,
   endYear: null,

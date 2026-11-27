@@ -33,7 +33,7 @@ const experiences: { [key: string]: any } = {
 export default function ExperiencePage({ params }: { params: Promise<{ slug: string }> }) {
   const [slug, setSlug] = useState<string>('')
   const [displayTexts, setDisplayTexts] = useState<string[]>([
-    'Startup Founder',
+    'Solo Founder',
     "I've been solely building my own product",
     'My goal is to get 5% of the market until the end of 2026',
     'priroda.tech'
@@ -134,7 +134,7 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
     if (slug !== 'myproduct') return
 
     const originalTexts = [
-      'Startup Founder',
+      'Solo Founder',
       "I've been solely building my own product",
       'My goal is to get 5% of the market until the end of 2026',
       'priroda.tech'
