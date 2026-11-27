@@ -15,6 +15,8 @@ import { useState, useEffect, useCallback } from 'react'
 
 interface DevActivity extends PMActivity {}
 
+const SHOW_HIRE_AND_SKILLS = false
+
 const devActivities: DevActivity[] = [
   {
     id: 'ai-chatbots',
@@ -492,6 +494,8 @@ export default function ExperiencePage() {
         </div>
       </section>
 
+      {/* Hidden for now: "Hire Andrii" + "Activities and skills". Set SHOW_HIRE_AND_SKILLS to true to restore. */}
+      {SHOW_HIRE_AND_SKILLS && (<>
       {/* Why Hire Andrii Section */}
       <section className="relative min-h-screen flex items-center justify-center px-3 md:px-6 lg:px-12 py-16" style={{ zIndex: 10 }}>
         <div className="max-w-6xl w-full" style={{ paddingTop: '24px' }}>
@@ -652,6 +656,7 @@ export default function ExperiencePage() {
           </div>
         </div>
       </section>
+      </>)}
 
       {/* Modal */}
       {selectedActivity && (
@@ -668,11 +673,13 @@ export default function ExperiencePage() {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/20 to-transparent" />
         
         <div className="max-w-6xl w-full mx-auto text-center space-y-6">
-          <p className="text-neutral-500 font-light text-sm">
-            © 2025 {profile.name}. All rights reserved.
-          </p>
-          
-          <Link 
+          {SHOW_HIRE_AND_SKILLS && (
+            <p className="text-neutral-500 font-light text-sm">
+              © 2025 {profile.name}. All rights reserved.
+            </p>
+          )}
+
+          <Link
             href="/" 
             className="neon-back-link inline-flex items-center gap-2 text-2xl hover:text-neutral-50 transition-colors text-center justify-center"
             style={{ paddingTop: '20px', paddingBottom: '20px' }}
