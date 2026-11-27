@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     GOOGLE_VERTEX_CREDENTIALS_B64: str = ""
     VERTEX_PROJECT_ID: str = ""
     VERTEX_LOCATION: str = "global"
-    VERTEX_CHAT_MODEL: str = "gemini-2.5-pro"
+    VERTEX_CHAT_MODEL: str = "gemini-2.5-flash"
     
     class Config:
         env_file = ".env"

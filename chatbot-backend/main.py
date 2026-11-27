@@ -408,9 +408,7 @@ Vacancy:
 
 Search query (5-7 key terms):"""
         
-        model = genai.GenerativeModel('gemini-flash-latest')
-        extraction_response = model.generate_content(extract_prompt)
-        search_query = extraction_response.text.strip()
+        search_query = vertex_gemini.text_or_fallback(extract_prompt).strip()
         logger.info(f"✅ Extracted search query: {search_query}")
         
         logger.info(f"📚 Searching knowledge base with extracted keywords...")
@@ -461,9 +459,7 @@ MATCHING SUMMARY:"""
         
         logger.info(f"🤖 Analyzing vacancy match with Gemini Flash (latest)...")
         logger.info(f"📤 Sending to LLM...")
-        pro_model = genai.GenerativeModel('gemini-flash-latest')
-        response = pro_model.generate_content(vacancy_analysis_prompt)
-        summary = response.text.strip()
+        summary = vertex_gemini.text_or_fallback(vacancy_analysis_prompt).strip()
         logger.info(f"✅ Analysis complete: {len(summary)} characters")
         logger.info(f"   Summary: {summary[:200]}...")
         logger.info("=" * 80)

@@ -58,7 +58,7 @@ Authoritative career timeline - use this for any overview of Andrii's career, CV
 |---|---|---|
 | Planhat | Integrations Specialist | 2026 - present |
 | priroda.tech | Founder | 2025 - present |
-| Freelance / IT Outsourcing | Product Builder | 2024 - 2025 |
+| Freelance / IT Outsourcing | Product Builder | 2024 - present |
 | Boosta | Lead Product Owner | 2023 - 2024 |
 | Takeoff Technologies | Product Manager | 2019 - 2023 |
 | Eleks LLC (client: Kernel) | Lead Business Analyst | 2017 - 2019 |
@@ -138,10 +138,10 @@ Product website: https://priroda.tech
 ---
 
 ## SECTION: FREELANCE_EXPERIENCE
-**Type**: Past Role
+**Type**: Ongoing Role
 **Tags**: freelance, outsourcing, prototype, scrumlaunch, sports league, blackthorn vision, tax advisory crm, tribute technologies, commission module, casino analytics, deposit flow, kingmaker, no-code, airtable, state-owned bank, nda client, ey, procurement, bank consulting
 
-From 2024 to 2025 I worked as a Freelance Product Builder and IT Development Outsourcer, delivering projects for several clients:
+Since 2024 I have worked as a Freelance Product Builder and IT Development Outsourcer, delivering projects for several clients:
 
 **Procurement Function Audit & Optimization for Ukraine's biggest state-owned bank** (2025, via EY; client under NDA) - the flagship engagement of this period. Performed for the bank's Advisory Board: audit and optimization of the procurement processes, including IT infrastructure, budgeting, vendor selection, procurement fulfilment, payments, and reporting. Licenses, software, and license fees represented more than 70% of the bank's total operational budget expenditures. I audited the procurement and budget-control processes and designed a Digital Asset Management concept covering the full license lifecycle - request → justification → tender → application/allocation - with every request justified and tied to the specific project or business activity it serves, tender procedures to avoid duplicate purchases and capture bulk discounts through license hubs and resellers, tracking of real named end users, their divisions and the business products each license is allocated to, and all vendor communication consolidated in one place. The key result: a detailed category management framework with rules and templates that became the baseline for further automation by the bank's specialized vendors.
 NDA note: the bank's name is under NDA - describe it only as Ukraine's biggest state-owned bank. If a visitor guesses or asks for the name, neither confirm nor deny it; client confidentiality applies the same way as everywhere else.

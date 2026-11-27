@@ -2,6 +2,9 @@
 
 import Link from 'next/link'
 import { myproductExperience } from '@/data/experiences/myproduct'
+import { professormadridExperience } from '@/data/experiences/professormadrid'
+import PrirodaShowcase from '@/components/PrirodaShowcase'
+import ScreenshotCarousel from '@/components/ScreenshotCarousel'
 import { freelanceExperience } from '@/data/experiences/freelance'
 import { b2cboostExperience } from '@/data/experiences/b2cboosta'
 import { b2bsaasTakeoffExperience } from '@/data/experiences/b2bsaastakeoff'
@@ -16,6 +19,7 @@ import { FiChevronDown, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 
 const experiences: { [key: string]: any } = {
   myproduct: myproductExperience,
+  professormadrid: professormadridExperience,
   freelance: freelanceExperience,
   b2cboosta: b2cboostExperience,
   b2bsaastakeoff: b2bsaasTakeoffExperience,
@@ -509,6 +513,8 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
               </div>
             )}
 
+            {slug === 'myproduct' && <PrirodaShowcase />}
+
             {experience.architectureImage && (
               <div className="my-16">
                 <h2 className="text-2xl font-light text-neutral-200 mb-6">{experience.architectureImage.title}</h2>
@@ -962,7 +968,13 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
             )}
 
             {experience.detailedContent && slug !== 'freelance' && (
-              <div className="prose prose-invert max-w-none">
+              <div className={slug === 'professormadrid' ? 'flex flex-col md:flex-row-reverse md:items-start gap-10' : ''}>
+              {slug === 'professormadrid' && experience.screenshots && (
+                <aside className="w-[240px] max-w-full mx-auto md:w-[250px] shrink-0 md:sticky md:top-24" style={{ paddingTop: '32px' }}>
+                  <ScreenshotCarousel shots={experience.screenshots} />
+                </aside>
+              )}
+              <div className="prose prose-invert max-w-none min-w-0 flex-1">
                 <div className="space-y-8 text-neutral-300 font-light leading-relaxed">
                   {experience.detailedContent.split('\n\n').map((section: string, idx: number) => {
                     const isProductOverview = section.trim().startsWith('## Product Overview')
@@ -1098,6 +1110,19 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
                       </p>
                     )
                         })()}
+                        {slug === 'professormadrid' && section.trim() === '## Traction' && experience.metrics && (
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-3" style={{ marginTop: '8px', marginBottom: '16px' }}>
+                            {experience.metrics
+                              .filter((m: any) => m.value || process.env.NODE_ENV === 'development')
+                              .map((m: any) => (
+                                <div key={m.label} style={{ padding: '14px 16px' }} className={`rounded-sm border ${m.value ? 'border-neutral-800/50 bg-neutral-900/20' : 'border-dashed border-amber-400/60 bg-amber-400/5'}`}>
+                                  <div className={`text-3xl font-light ${m.value ? 'text-neutral-100' : 'text-amber-300 text-base'}`}>{m.value || m.todo}</div>
+                                  <div className="text-sm text-neutral-400 mt-1">{m.label}</div>
+                                  {m.note && <div className="text-xs text-neutral-500 mt-1">{m.note}</div>}
+                                </div>
+                              ))}
+                          </div>
+                        )}
                         {isProductOverview && slug === 'roboticspm' && experience.videoDemo && (
                           <div style={{ marginTop: '32px', marginBottom: '32px' }}>
                             <div className="aspect-video rounded-sm overflow-hidden bg-neutral-900/30 border border-neutral-800/50">
@@ -1228,6 +1253,7 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
                     )
                   })}
                 </div>
+              </div>
               </div>
             )}
           </div>

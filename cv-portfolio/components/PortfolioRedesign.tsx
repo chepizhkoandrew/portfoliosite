@@ -589,14 +589,14 @@ export default function PortfolioRedesign({ showAnimations = true }: PortfolioRe
       `}</style>
 
       <section className="flex-1 flex flex-col items-center justify-start" style={{ marginRight: '20px', marginLeft: '20px' }}>
-        <h1 className={`text-5xl md:text-6xl lg:text-7xl font-light tracking-widest text-neutral-100 name-underline text-center max-w-xl md:max-w-2xl lg:max-w-3xl ${showNameUnderline ? 'show-underline' : ''}`} style={{ marginTop: '150px' }}>
-          {profile.name}
+        <h1 className={`text-5xl md:text-6xl lg:text-7xl font-light tracking-widest text-neutral-100 name-underline text-center max-w-xl md:max-w-3xl lg:max-w-6xl ${showNameUnderline ? 'show-underline' : ''}`} style={{ marginTop: '150px' }}>
+          {displayTitle}
         </h1>
 
         <div className="h-8 md:h-10 lg:h-12" />
 
         <p className="text-3xl md:text-4xl lg:text-5xl font-light text-neutral-300 text-center" style={{ letterSpacing: '0.08em', whiteSpace: 'nowrap', overflow: 'hidden' }}>
-          {displayTitle}
+          {profile.name}
         </p>
 
         <div className="h-8 md:h-10 lg:h-12" />

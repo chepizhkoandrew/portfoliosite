@@ -17,38 +17,37 @@ export const myproductExperience = {
   detailedContent: `
 ## Overview
 
-For the last several months of 2025 I've been solely building my own product.
+Priroda is flower-shop management software for independent florists in Spain and across Europe. I design, build and sell it on my own, starting in July 2025 from inside a real flower shop in Vigo.
 
-This is a commercial product for small business owners, specifically florist shops. Currently it is targeted at Spain market, because of the new law requiring all entrepreneurs to use digital tools and report every receipt to the tax authority (*Verifactu). Even the most traditional family businesses will have to use software certified at the local tax authorities. There are up to 6000 flower shops in Spain. My goal is to get 5% of the market until the end of 2026.
+It runs the shop's whole day from the iPad at the counter and from the web: stock and supplier deliveries, orders and deliveries, bouquet costing, invoices with VAT, customer records, team tasks and the daily cash close. It is not a marketplace and takes no commission on sales: one flat monthly subscription with a 14-day free trial.
 
-The product is now released as a fully functional iOS app, with 2 paying clients in Spain using it in production.
+## What is live today
 
-## What has been done so far:
+- **iPad app on the App Store** with thermal receipt printing, plus a web app for the back office.
+- **Self-serve onboarding:** a new shop signs up and gets its own space, with no manual deployment.
+- **Paying customers in production**, including the Verano Prado flower studio in Vigo, which is featured as a public customer story on the site.
+- **AI that does real work:** a supplier's delivery note is booked from one photo, and the shop can be run from ChatGPT or Claude through a connector with 81 actions and a confirmation step before critical changes.
+- **Online store tied to the counter's stock**, with Stripe payments and zone-based delivery pricing.
+- **Built for Europe:** the language, currency and tax rates are set per shop. The app speaks 5 languages and the site is published in 8.
+- **Pricing:** Basic plan €24.99/month, Communications plan €49.50/month, free setup.
 
-- Released a fully functional iOS app, now in production use.
-- 2 paying clients in Spain, live on the product.
-- A fully working solution is already developed and tested. Core tech stack: Python + React UI + Airtable database -> in transition to Supabase. Railway + Vercel deployment instances (manual for each client as of now).
-- Software registered at the Spanish tax authority (Agencia Tributaria)
-- Configured landing site: domain and primitive "request a demo" selling funnel. Added google indexing, SEO, landing translated to Spanish
-- Several emails are warming up with Instantly (ready to send out campaign)
-- Parsed contacts of about 1000 flower shops from Google Maps with basic info about them (using home brewed web-parser)
+## How it is built
 
-## What is planned:
+- **Backend:** Python + FastAPI on Railway, with Supabase (Postgres, auth, storage) after a migration away from Airtable.
+- **Frontends:** React + Vite for the back office and the shop's online store, and a native iPad app for the counter.
+- **AI:** OpenAI for document reading and flower recognition, and an MCP server that exposes the shop to ChatGPT and Claude.
+- **Marketing site:** multilingual and SEO/LLM-ready (every page also exists as Markdown with an llms.txt index), with animated product films made in Remotion.
+- **About 2,000 commits** since the first one in July 2025.
 
-- Register legal entity and establish EU bank accounts (currently I have Ukrainian PE, so looking for the partnership)
-- Sendout email + Whatsapp campaign
-- Hire support
-- Onboard first 50 clients within 6 months
+## What comes next
 
-## Product landing site:
+- VeriFactu certification ahead of Spain's 2027 deadline for e-invoicing at the counter.
+- Growing from Spain into other European markets that the product already supports.
+
+## Product site:
 
 [priroda.tech](https://priroda.tech)
   `,
-
-  architectureImage: {
-    title: 'Priroda - Services Architecture',
-    imageUrl: '/projectscreens/priroda-services-architecture.png',
-  },
 
   resources: [
     {

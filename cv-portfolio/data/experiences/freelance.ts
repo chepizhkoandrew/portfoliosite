@@ -4,8 +4,8 @@ export const freelanceExperience = {
   title: 'Freelance Product Builder',
   company: 'Outsourcing of IT Development & Product Management',
   startYear: 2024,
-  endYear: 2025,
-  duration: '2024 - 2025 (2 years)',
+  endYear: null,
+  duration: '2024 - now',
   color: '#8b5cf6',
   overview: 'Several assignments for different clients across multiple industries',
 

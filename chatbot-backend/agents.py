@@ -1,4 +1,5 @@
 import google.generativeai as genai
+import vertex_gemini
 import json
 import logging
 from config import get_settings
@@ -66,8 +67,6 @@ async def generate_question(
         knowledge_context = "\n\n".join(context_parts) if context_parts else "General information about Andrii's experience and skills."
         logger.debug(f"   Context: {len(knowledge_context)} chars")
         
-        model = genai.GenerativeModel('gemini-flash-latest')
-        
         prompt = QUESTION_GENERATOR_PROMPT.format(
             knowledge_context=knowledge_context,
             user_message=user_message[:200],
@@ -75,8 +74,7 @@ async def generate_question(
         )
         
         logger.debug("📝 Generating question with agent...")
-        response = model.generate_content(prompt)
-        generated_question = response.text.strip()
+        generated_question = vertex_gemini.text_or_fallback(prompt).strip()
         
         logger.debug(f"   Generated: {generated_question[:80]}...")
         
@@ -98,15 +96,13 @@ async def validate_question(question: str) -> bool:
     """Validate a question using the validator agent."""
     try:
         settings = get_settings()
-        model = genai.GenerativeModel('gemini-flash-latest')
-        
         prompt = VALIDATOR_PROMPT.format(question=question)
         
         logger.debug("✅ Validating question with agent...")
-        response = model.generate_content(prompt)
+        response_text = vertex_gemini.text_or_fallback(prompt)
         
         try:
-            result = json.loads(response.text)
+            result = json.loads(response_text)
             is_valid = result.get('valid', False)
             feedback = result.get('feedback', '')
             

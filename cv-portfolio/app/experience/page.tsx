@@ -130,7 +130,7 @@ const devActivities: DevActivity[] = [
 
 export default function ExperiencePage() {
   const [matrixActive, setMatrixActive] = useState(false)
-  const [pathGlitch, setPathGlitch] = useState('path')
+  const [pathGlitch, setPathGlitch] = useState('experience')
   const [selectedActivity, setSelectedActivity] = useState<PMActivity | null>(null)
   const [descriptionGlitch, setDescriptionGlitch] = useState('product management')
   const [hireGlitch, setHireGlitch] = useState("You don't need to choose")
@@ -165,7 +165,7 @@ export default function ExperiencePage() {
     const intervalIds: NodeJS.Timeout[] = []
 
     const textItems = [
-      { text: 'path', setter: setPathGlitch },
+      { text: 'experience', setter: setPathGlitch },
       { text: 'product management', setter: setDescriptionGlitch },
       { text: "You don't need to choose", setter: setHireGlitch },
       { text: 'Two', setter: setShouldWordGlitch },
@@ -418,77 +418,75 @@ export default function ExperiencePage() {
 
       <MobileMenu onDownloadCV={downloadCV} />
 
-      {/* Career Path Hero Section */}
-      <section className="relative flex items-center justify-center px-3 md:px-6 lg:px-12 py-16" style={{ zIndex: 10 }}>
-        <div className="relative w-full max-w-6xl flex flex-col md:flex-row items-center gap-8 md:gap-4">
-          <div className="w-full md:w-1/2 flex justify-center md:justify-start">
-            <h1 className="text-5xl md:text-6xl font-light text-neutral-100 hover-laser">
-              Career <span style={{ color: '#fbbf24' }}><GlitchText text={pathGlitch} /></span>
-            </h1>
-          </div>
-          <div className="w-full md:w-1/2 flex justify-center md:justify-end">
-            <img
-              src="/andrii-hero.jpg"
-              alt="Andrii Chepizhko"
-              style={{
-                width: '100%',
-                maxWidth: '480px',
-                aspectRatio: '1 / 1',
-                objectFit: 'cover',
-                objectPosition: 'center 42%',
-                transform: 'scale(1.15)',
-                WebkitMaskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
-                maskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
-              }}
-            />
-          </div>
-        </div>
-      </section>
+      {/* Portfolio & Experience: heading on top, cards left, photo right (desktop) */}
+      <section className="relative flex items-center justify-center px-3 md:px-6 lg:px-12 py-16" style={{ zIndex: 10, paddingTop: '96px', paddingBottom: '64px', paddingLeft: '12px', paddingRight: '12px' }}>
+        <div className="w-full max-w-6xl">
+          <h1 className="text-5xl md:text-6xl font-light text-neutral-100 hover-laser text-center lg:text-left" style={{ paddingLeft: '10px', paddingRight: '10px', marginBottom: '48px' }}>
+            Portfolio and <span style={{ color: '#fbbf24' }}><GlitchText text={pathGlitch} /></span>
+          </h1>
 
-      {/* Experience Cards Section */}
-      <section className="relative flex items-center justify-center px-3 md:px-6 lg:px-12 py-16" style={{ zIndex: 10, marginTop: '24px' }}>
-        <div className="max-w-6xl w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ paddingLeft: '10px', paddingRight: '10px' }}>
-            {experiences.map((exp) => (
-              <Link
-                key={exp.id}
-                href={`/experience/${exp.id}`}
-                className="group"
-              >
-                <div
-                  className="glow-button p-6 rounded-sm border border-neutral-700 bg-neutral-900 hover:border-cyan-400/50 transition-all duration-300 h-full flex flex-col"
-                >
-                  <div style={{ padding: '5px' }} className="flex flex-col flex-1">
-                    <div className="flex items-start justify-between mb-4 gap-3">
-                      <div className="flex-1">
-                        <h3 className="text-xl font-light text-neutral-100 group-hover:text-neutral-50 transition-colors">
-                          {exp.title}
-                        </h3>
-                        <p className="text-sm text-neutral-400 mt-1">{exp.company}</p>
-                      </div>
-                      {exp.logo && (
-                        <div className="flex-shrink-0">
-                          <img
-                            src={exp.logo}
-                            alt={exp.company}
-                            style={{ width: '50px', height: '50px', objectFit: 'contain', opacity: 0.7, borderRadius: '50%' }}
-                            className="company-logo group-hover:opacity-100 transition-opacity"
-                          />
+          <div className="flex flex-col lg:flex-row lg:items-start gap-10">
+            <div className="w-full lg:w-[400px] shrink-0 flex justify-center lg:order-2 lg:sticky lg:top-24">
+              <img
+                src="/andrii-hero.jpg"
+                alt="Andrii Chepizhko"
+                style={{
+                  width: '100%',
+                  maxWidth: '480px',
+                  aspectRatio: '1 / 1',
+                  objectFit: 'cover',
+                  objectPosition: 'center 42%',
+                  transform: 'scale(1.15)',
+                  WebkitMaskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
+                  maskImage: 'radial-gradient(ellipse farthest-corner at center, black 30%, transparent 92%)',
+                }}
+              />
+            </div>
+
+            <div className="w-full lg:flex-1 min-w-0 lg:order-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ paddingLeft: '10px', paddingRight: '10px' }}>
+                {experiences.map((exp) => (
+                  <Link
+                    key={exp.id}
+                    href={`/experience/${exp.id}`}
+                    className="group"
+                  >
+                    <div
+                      className="glow-button p-6 rounded-sm border border-neutral-700 bg-neutral-900 hover:border-cyan-400/50 transition-all duration-300 h-full flex flex-col"
+                    >
+                      <div style={{ padding: '5px' }} className="flex flex-col flex-1">
+                        <div className="flex items-start justify-between mb-4 gap-3">
+                          <div className="flex-1">
+                            <h3 className="text-xl font-light text-neutral-100 group-hover:text-neutral-50 transition-colors">
+                              {exp.title}
+                            </h3>
+                            <p className="text-sm text-neutral-400 mt-1">{exp.company}</p>
+                          </div>
+                          {exp.logo && (
+                            <div className="flex-shrink-0">
+                              <img
+                                src={exp.logo}
+                                alt={exp.company}
+                                style={{ width: '50px', height: '50px', objectFit: 'contain', opacity: 0.7, borderRadius: '50%' }}
+                                className="company-logo group-hover:opacity-100 transition-opacity"
+                              />
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </div>
 
-                    <p className="text-sm text-neutral-400 mb-4 line-clamp-3 flex-1">
-                      {exp.description[0]}
-                    </p>
+                        <p className="text-sm text-neutral-400 mb-4 line-clamp-3 flex-1">
+                          {exp.description[0]}
+                        </p>
 
-                    <div className="text-xs text-neutral-500 mt-auto">
-                      <span>{exp.duration}</span>
+                        <div className="text-xs text-neutral-500 mt-auto">
+                          <span>{exp.duration}</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

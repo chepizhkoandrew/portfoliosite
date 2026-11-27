@@ -105,3 +105,96 @@ def generate(model: str, history: List[Dict[str, str]], user_message: str) -> Op
     except Exception as exc:
         logger.warning(f"[vertex] request failed: {exc}")
         return None
+
+
+# ---------------------------------------------------------------------------
+# Single-shot helpers for the non-chat calls (query translation, question
+# generation, vacancy matching, query embeddings). Same service-account auth
+# as generate(); each returns None on any failure so callers can fall back to
+# the Gemini Developer API key path.
+# ---------------------------------------------------------------------------
+
+# Embedding models are served from regional endpoints, not "global".
+EMBED_LOCATION = "us-central1"
+EMBED_MODEL = "gemini-embedding-001"
+
+
+def generate_text(prompt: str, model: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT,
+                  temperature: float = 0.4) -> Optional[str]:
+    """One-turn text generation via Vertex. Thinking is switched off for these
+    short utility prompts so they stay fast and cheap."""
+    token, project_id = _access_token()
+    if not token or not project_id:
+        return None
+    model = model or "gemini-2.5-flash"
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
+            "temperature": temperature,
+            "thinkingConfig": {"thinkingBudget": 0},
+        },
+    }
+    try:
+        resp = requests.post(
+            _endpoint(model, project_id),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            json=body,
+            timeout=timeout,
+        )
+        if not resp.ok:
+            logger.warning(f"[vertex] generate_text HTTP {resp.status_code}: {resp.text[:300]}")
+            return None
+        candidates = resp.json().get("candidates") or []
+        if not candidates:
+            return None
+        parts = (candidates[0].get("content") or {}).get("parts") or []
+        text = "".join(p["text"] for p in parts if p.get("text")).strip()
+        return text or None
+    except Exception as exc:
+        logger.warning(f"[vertex] generate_text failed: {exc}")
+        return None
+
+
+def embed(text: str, dimensions: int = 768) -> Optional[List[float]]:
+    """Query embedding via Vertex with the same model and dimensionality used
+    to build the knowledge base (gemini-embedding-001, 768), so vectors stay
+    comparable with the stored ones."""
+    token, project_id = _access_token()
+    if not token or not project_id:
+        return None
+    url = (
+        f"https://{EMBED_LOCATION}-aiplatform.googleapis.com/v1/projects/{project_id}"
+        f"/locations/{EMBED_LOCATION}/publishers/google/models/{EMBED_MODEL}:predict"
+    )
+    body = {"instances": [{"content": text}], "parameters": {"outputDimensionality": dimensions}}
+    try:
+        resp = requests.post(
+            url,
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            json=body,
+            timeout=DEFAULT_TIMEOUT,
+        )
+        if not resp.ok:
+            logger.warning(f"[vertex] embed HTTP {resp.status_code}: {resp.text[:300]}")
+            return None
+        predictions = resp.json().get("predictions") or []
+        values = ((predictions[0] if predictions else {}).get("embeddings") or {}).get("values")
+        return values or None
+    except Exception as exc:
+        logger.warning(f"[vertex] embed failed: {exc}")
+        return None
+
+
+def text_or_fallback(prompt: str, timeout: int = DEFAULT_TIMEOUT) -> str:
+    """Vertex first when configured, else the Gemini API key path. Raises if
+    both fail, like the direct genai call it replaces."""
+    if is_configured():
+        text = generate_text(prompt, timeout=timeout)
+        if text:
+            return text
+        logger.warning("⚠️  Vertex utility call failed - falling back to Gemini API key")
+    import google.generativeai as genai
+    model = genai.GenerativeModel('gemini-flash-latest')
+    resp = model.generate_content(prompt, request_options={'timeout': timeout})
+    return (resp.text or '').strip()

@@ -1,6 +1,7 @@
 """Vector search functionality for the knowledge base."""
 
 import google.generativeai as genai
+import vertex_gemini
 import requests
 import logging
 import math
@@ -42,13 +43,11 @@ def _ensure_english(query: str) -> str:
     if query.isascii() and lowered_words & _ENGLISH_MARKERS:
         return query
     try:
-        model = genai.GenerativeModel('gemini-flash-latest')
-        resp = model.generate_content(
+        translated = vertex_gemini.text_or_fallback(
             "Translate the following text to English. If it is already English, "
             "return it unchanged. Return ONLY the translation, nothing else.\n\n" + query,
-            request_options={'timeout': 8},
+            timeout=8,
         )
-        translated = (resp.text or '').strip()
         if translated:
             if translated != query:
                 logger.info(f"🌐 Query translated for retrieval: {translated[:80]}")
@@ -78,11 +77,13 @@ async def search_knowledge_base(query: str, top_k: int = 3) -> List[Dict]:
 
         # Generate embedding for the query
         logger.debug("   Generating query embedding...")
-        query_embedding = genai.embed_content(
-            model='models/gemini-embedding-001',
-            content=search_query,
-            output_dimensionality=768
-        )['embedding']
+        query_embedding = vertex_gemini.embed(search_query) if vertex_gemini.is_configured() else None
+        if not query_embedding:
+            query_embedding = genai.embed_content(
+                model='models/gemini-embedding-001',
+                content=search_query,
+                output_dimensionality=768
+            )['embedding']
         # gemini-embedding-001 output truncated to 768 dims via MRL is NOT
         # unit-length, so a raw dot product isn't a cosine similarity - it
         # must be divided by both vector norms, or every score collapses
