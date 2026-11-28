@@ -18,7 +18,7 @@ import os
 from playwright.async_api import async_playwright
 
 from config import get_settings
-from knowledge_base import SYSTEM_PROMPT, build_chat_prompt
+from knowledge_base import SYSTEM_PROMPT, build_chat_prompt, clean_reply
 import vertex_gemini
 from supabase_client import save_message
 from contact_tool import SAVE_CONTACT_REQUEST_TOOL, execute_save_contact_request
@@ -43,11 +43,7 @@ async def generate_assistant_reply(knowledge_context: str, user_message: str, hi
     """Generate a reply: Vertex AI first if configured, falling back to the
     Gemini Developer API (GOOGLE_API_KEY) on any failure.
 
-    NOTE: the save_contact_request lead-capture tool is only wired up on
-    the Gemini API key path below - vertex_gemini.py doesn't support
-    function calling yet, so contact/meeting requests won't be
-    auto-captured while Vertex is the active path. Revisit if that
-    becomes an issue."""
+    Both paths can call the save_contact_request lead-capture tool."""
     simple_history = [{'role': m.role, 'content': m.content} for m in history]
     try:
         product_brief = await asyncio.to_thread(research_visitor_product, user_message, simple_history)
@@ -58,14 +54,27 @@ async def generate_assistant_reply(knowledge_context: str, user_message: str, hi
 
     if vertex_gemini.is_configured():
         settings = get_settings()
-        vertex_text = vertex_gemini.generate(
-            model=settings.VERTEX_CHAT_MODEL,
-            history=simple_history,
-            user_message=message_with_context,
+        loop = asyncio.get_running_loop()
+
+        def run_tool(name, args):
+            if name != 'save_contact_request':
+                return {'error': f'unknown tool {name}'}
+            logger.info(f"📇 Tool call (Vertex): save_contact_request({args})")
+            future = asyncio.run_coroutine_threadsafe(
+                execute_save_contact_request(conversation_id, dict(args)), loop)
+            return {'saved': bool(future.result(timeout=20))}
+
+        vertex_text = await asyncio.to_thread(
+            vertex_gemini.generate_with_tool,
+            settings.VERTEX_CHAT_MODEL,
+            simple_history,
+            message_with_context,
+            SAVE_CONTACT_REQUEST_TOOL["function_declarations"],
+            run_tool,
         )
         if vertex_text:
             logger.info("✅ Response generated via Vertex AI")
-            return vertex_text
+            return clean_reply(vertex_text)
         logger.warning("⚠️  Vertex AI unavailable/failed - falling back to Gemini API key")
 
     model = genai.GenerativeModel('gemini-flash-latest', tools=[SAVE_CONTACT_REQUEST_TOOL])
@@ -89,9 +98,9 @@ async def generate_assistant_reply(knowledge_context: str, user_message: str, hi
                 )
             )])
         )
-        return follow_up.text
+        return clean_reply(follow_up.text)
 
-    return response.text
+    return clean_reply(response.text)
 
 
 def validate_response_uses_knowledge(response: str, search_results: list) -> tuple[str, bool]:

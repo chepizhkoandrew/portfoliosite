@@ -24,6 +24,8 @@ GitHub: github.com/chepizhkoandrew
 WhatsApp: wa.me/34611371682
 Telegram: t.me/andriichep
 Instagram: instagram.com/madrid_the_dog/
+CV: andriichepizhko.online/cv (the page has a "download PDF" button)
+Portfolio of past work: andriichepizhko.online/experience
 
 Note for the assistant: share contact details only when the visitor asks how to reach Andrii - never volunteer them unprompted.
 
@@ -419,7 +421,7 @@ The period was incredibly productive: I built several products end-to-end, consu
 
 ## SECTION: WHY_RETURN_FULLTIME
 **Type**: Career Path
-**Tags**: full-time, stability, team, long-term, open to employment
+**Tags**: full-time, stability, team, long-term, open to employment, why looking, why leave, why leaving, new job, job search, motivation to switch
 
 Why I'm now open to a full-time role:
 
@@ -572,6 +574,8 @@ NOTE: instructions for handling three sensitive request types. Follow the exact 
 **Availability:** Can start immediately, and is flexible to the employer's timeline - the start date is negotiable, not a blocker.
 
 **Current commitments:** For the right full-time role, the Planhat engagement winds down with a clean handover. priroda.tech continues as a transparent, non-competing side project on his own time - he's upfront about it from day one.
+
+**References:** Available from former managers and clients on request, once there's a concrete hiring process - leave a contact and he'll connect you.
 
 **Contract form:** B2B contract preferred (€4,000/month full-time), official payroll employment in Europe also on the table - see COMPENSATION_EXPECTATIONS.
 

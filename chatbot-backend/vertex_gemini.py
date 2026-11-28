@@ -31,7 +31,7 @@ MAX_OUTPUT_TOKENS = 8192
 # bursts that clear within seconds. Retry those (and transient 5xx) before
 # giving up, so a burst doesn't drop the caller onto the API-key fallback.
 RETRY_STATUSES = {429, 500, 502, 503, 504}
-RETRY_DELAYS = (1.5, 3.0)
+RETRY_DELAYS = (1.5, 3.0, 6.0)
 
 
 def _post_with_retry(url: str, headers: Dict[str, str], body: Dict[str, Any], timeout: int,
@@ -124,6 +124,50 @@ def generate(model: str, history: List[Dict[str, str]], user_message: str) -> Op
         return text or None
     except Exception as exc:
         logger.warning(f"[vertex] request failed: {exc}")
+        return None
+
+
+def generate_with_tool(model: str, history: List[Dict[str, str]], user_message: str,
+                       function_declarations: List[Dict[str, Any]], run_tool) -> Optional[str]:
+    """Like generate(), but lets the model call one function (e.g. saving a
+    lead). run_tool(name, args) -> dict is executed for each call and its result
+    is sent back so the model can write the final reply. None on failure."""
+    token, project_id = _access_token()
+    if not token or not project_id:
+        return None
+    url = _endpoint(model, project_id)
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {token}"}
+    contents = _to_contents(history) + [{"role": "user", "parts": [{"text": user_message}]}]
+    tools = [{"functionDeclarations": function_declarations}]
+    try:
+        for _ in range(3):
+            body = {
+                "contents": contents,
+                "tools": tools,
+                "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS, "temperature": 0.7},
+            }
+            resp = _post_with_retry(url, headers, body, DEFAULT_TIMEOUT, "chat+tool")
+            if not resp.ok:
+                logger.warning(f"[vertex] HTTP {resp.status_code}: {resp.text[:300]}")
+                return None
+            candidates = resp.json().get("candidates") or []
+            if not candidates:
+                return None
+            content = candidates[0].get("content") or {}
+            parts = content.get("parts") or []
+            calls = [p["functionCall"] for p in parts if p.get("functionCall")]
+            if not calls:
+                text = "".join(p["text"] for p in parts if p.get("text"))
+                return text or None
+            contents.append({"role": "model", "parts": parts})
+            responses = []
+            for call in calls:
+                result = run_tool(call.get("name"), call.get("args") or {})
+                responses.append({"functionResponse": {"name": call.get("name"), "response": result}})
+            contents.append({"role": "user", "parts": responses})
+        return None
+    except Exception as exc:
+        logger.warning(f"[vertex] chat+tool request failed: {exc}")
         return None
 
 
