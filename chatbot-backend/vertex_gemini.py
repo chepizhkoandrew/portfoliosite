@@ -27,6 +27,26 @@ DEFAULT_TIMEOUT = 30
 MAX_OUTPUT_TOKENS = 8192
 
 
+# Vertex's shared ("dynamic") quota answers 429 RESOURCE_EXHAUSTED in short
+# bursts that clear within seconds. Retry those (and transient 5xx) before
+# giving up, so a burst doesn't drop the caller onto the API-key fallback.
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (1.5, 3.0)
+
+
+def _post_with_retry(url: str, headers: Dict[str, str], body: Dict[str, Any], timeout: int,
+                     label: str) -> requests.Response:
+    import time
+    resp = requests.post(url, headers=headers, json=body, timeout=timeout)
+    for delay in RETRY_DELAYS:
+        if resp.status_code not in RETRY_STATUSES:
+            break
+        logger.warning(f"[vertex] {label} HTTP {resp.status_code}, retrying in {delay}s")
+        time.sleep(delay)
+        resp = requests.post(url, headers=headers, json=body, timeout=timeout)
+    return resp
+
+
 def is_configured() -> bool:
     return bool(get_settings().GOOGLE_VERTEX_CREDENTIALS_B64)
 
@@ -91,7 +111,7 @@ def generate(model: str, history: List[Dict[str, str]], user_message: str) -> Op
     }
 
     try:
-        resp = requests.post(url, headers=headers, json=body, timeout=DEFAULT_TIMEOUT)
+        resp = _post_with_retry(url, headers, body, DEFAULT_TIMEOUT, "chat")
         if not resp.ok:
             logger.warning(f"[vertex] HTTP {resp.status_code}: {resp.text[:300]}")
             return None
@@ -136,11 +156,12 @@ def generate_text(prompt: str, model: Optional[str] = None, timeout: int = DEFAU
         },
     }
     try:
-        resp = requests.post(
+        resp = _post_with_retry(
             _endpoint(model, project_id),
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
-            json=body,
-            timeout=timeout,
+            {"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            body,
+            timeout,
+            "generate_text",
         )
         if not resp.ok:
             logger.warning(f"[vertex] generate_text HTTP {resp.status_code}: {resp.text[:300]}")
@@ -169,11 +190,12 @@ def embed(text: str, dimensions: int = 768) -> Optional[List[float]]:
     )
     body = {"instances": [{"content": text}], "parameters": {"outputDimensionality": dimensions}}
     try:
-        resp = requests.post(
+        resp = _post_with_retry(
             url,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
-            json=body,
-            timeout=DEFAULT_TIMEOUT,
+            {"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+            body,
+            DEFAULT_TIMEOUT,
+            "embed",
         )
         if not resp.ok:
             logger.warning(f"[vertex] embed HTTP {resp.status_code}: {resp.text[:300]}")

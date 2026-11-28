@@ -137,9 +137,7 @@ export function ChatWidget() {
       const errorMessage: Message = {
         id: `msg_${Date.now()}`,
         role: 'assistant',
-        content: error instanceof Error 
-          ? `Error: ${error.message}. Make sure the backend is running at http://localhost:8000`
-          : 'Sorry, I encountered an error. Please try again.',
+        content: 'Sorry, I could not answer that just now. Please send your message again in a moment.',
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, errorMessage]);
