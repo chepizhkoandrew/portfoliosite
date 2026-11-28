@@ -177,6 +177,41 @@ def generate_text(prompt: str, model: Optional[str] = None, timeout: int = DEFAU
         return None
 
 
+def research(prompt: str, model: Optional[str] = None, timeout: int = 45) -> Optional[str]:
+    """One-turn generation with Google Search grounding and URL reading turned
+    on, used to learn what a visitor's own product is from a link or a name.
+    Falls back to search grounding alone if the URL-reading tool is refused."""
+    token, project_id = _access_token()
+    if not token or not project_id:
+        return None
+    model = model or "gemini-2.5-flash"
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {token}"}
+    for tools in ([{"googleSearch": {}}, {"urlContext": {}}], [{"googleSearch": {}}]):
+        body = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "tools": tools,
+            "generationConfig": {"maxOutputTokens": MAX_OUTPUT_TOKENS, "temperature": 0.2},
+        }
+        try:
+            resp = _post_with_retry(_endpoint(model, project_id), headers, body, timeout, "research")
+        except Exception as exc:
+            logger.warning(f"[vertex] research failed: {exc}")
+            return None
+        if resp.status_code == 400 and len(tools) > 1:
+            logger.warning(f"[vertex] research: urlContext refused, retrying with search only: {resp.text[:200]}")
+            continue
+        if not resp.ok:
+            logger.warning(f"[vertex] research HTTP {resp.status_code}: {resp.text[:300]}")
+            return None
+        candidates = resp.json().get("candidates") or []
+        if not candidates:
+            return None
+        parts = (candidates[0].get("content") or {}).get("parts") or []
+        text = "".join(p["text"] for p in parts if p.get("text")).strip()
+        return text or None
+    return None
+
+
 def embed(text: str, dimensions: int = 768) -> Optional[List[float]]:
     """Query embedding via Vertex with the same model and dimensionality used
     to build the knowledge base (gemini-embedding-001, 768), so vectors stay

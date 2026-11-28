@@ -26,6 +26,7 @@ from message_chunker import chunk_message, should_add_question
 from conversation_context import conversation_context
 from agents import generate_question
 from vector_search import search_knowledge_base
+from visitor_product import research_visitor_product
 
 def _extract_function_call(response):
     """Pull a function_call part out of a Gemini response, if present."""
@@ -47,11 +48,16 @@ async def generate_assistant_reply(knowledge_context: str, user_message: str, hi
     function calling yet, so contact/meeting requests won't be
     auto-captured while Vertex is the active path. Revisit if that
     becomes an issue."""
-    message_with_context = build_chat_prompt(knowledge_context, user_message)
+    simple_history = [{'role': m.role, 'content': m.content} for m in history]
+    try:
+        product_brief = await asyncio.to_thread(research_visitor_product, user_message, simple_history)
+    except Exception as exc:
+        logger.warning(f"Visitor product research failed: {exc}")
+        product_brief = None
+    message_with_context = build_chat_prompt(knowledge_context, user_message, product_brief)
 
     if vertex_gemini.is_configured():
         settings = get_settings()
-        simple_history = [{'role': m.role, 'content': m.content} for m in history]
         vertex_text = vertex_gemini.generate(
             model=settings.VERTEX_CHAT_MODEL,
             history=simple_history,
@@ -241,7 +247,9 @@ async def stream_response(conversation_id: str, full_message: str) -> AsyncGener
         
         await asyncio.sleep(1.0)
     
-    should_ask = should_add_question(full_message, ctx['conversation_turn'])
+    # Don't stack a generated follow-up on a reply that already ends by asking something.
+    ends_with_question = full_message.rstrip().rstrip('*_ )').endswith('?')
+    should_ask = should_add_question(full_message, ctx['conversation_turn']) and not ends_with_question
     logger.info(f"📏 Should add question: {should_ask} (turn={ctx['conversation_turn']}, len={len(full_message)})")
     
     if should_ask:
