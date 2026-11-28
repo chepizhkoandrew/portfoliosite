@@ -1292,6 +1292,9 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
                             <h3 className="text-xl font-light text-neutral-100 mb-2 hover-laser" style={{ minHeight: '56px' }}>
                               {project.name}
                             </h3>
+                            {project.duration && (
+                              <p className="text-sm text-neutral-400 font-light">{project.duration}</p>
+                            )}
                           </div>
                         </div>
                         
