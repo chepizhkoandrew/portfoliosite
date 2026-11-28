@@ -503,7 +503,7 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
               <div style={{ marginTop: '48px', marginBottom: '64px' }}>
                 <IntegrationsHub />
                 <p className="text-base leading-relaxed text-neutral-400 font-light" style={{ marginTop: '32px', maxWidth: '720px', marginLeft: 'auto', marginRight: 'auto' }}>
-                  This picture serves as a testament to my journey as an integration specialist, showcasing my passion and commitment to the field from the very beginning. Right from my first project, I recognized the importance of seamless connections between systems, which laid the groundwork for my career. Over the years, I&apos;ve honed my skills, turning complex integration challenges into streamlined solutions that drive success. My dedication has not only shaped me professionally but has also contributed significantly to the organizations I&apos;ve worked with.
+                  The tools I debug most often in Planhat integrations: the inner ring shows the ones that come up in the most of my investigations.
                 </p>
               </div>
             )}
