@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { myproductExperience } from '@/data/experiences/myproduct'
 import { professormadridExperience } from '@/data/experiences/professormadrid'
+import ProfessorMadridLinks from '@/components/ProfessorMadridLinks'
+import IntegrationsHub from '@/components/IntegrationsHub'
 import PrirodaShowcase from '@/components/PrirodaShowcase'
 import ScreenshotCarousel from '@/components/ScreenshotCarousel'
 import { freelanceExperience } from '@/data/experiences/freelance'
@@ -490,6 +492,21 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
                 style={{ maxWidth: '60px', height: 'auto', opacity: 0.8 }}
               />
             </div>
+
+            {slug === 'professormadrid' && (
+              <div className="my-12">
+                <ProfessorMadridLinks />
+              </div>
+            )}
+
+            {slug === 'planhat' && (
+              <div style={{ marginTop: '48px', marginBottom: '64px' }}>
+                <IntegrationsHub />
+                <p className="text-base leading-relaxed text-neutral-400 font-light" style={{ marginTop: '32px', maxWidth: '720px', marginLeft: 'auto', marginRight: 'auto' }}>
+                  This picture serves as a testament to my journey as an integration specialist, showcasing my passion and commitment to the field from the very beginning. Right from my first project, I recognized the importance of seamless connections between systems, which laid the groundwork for my career. Over the years, I&apos;ve honed my skills, turning complex integration challenges into streamlined solutions that drive success. My dedication has not only shaped me professionally but has also contributed significantly to the organizations I&apos;ve worked with.
+                </p>
+              </div>
+            )}
 
             {experience.videoDemo && slug !== 'roboticspm' && slug !== 'lead_ba' && (
               <div className="my-16">
@@ -1110,6 +1127,11 @@ export default function ExperiencePage({ params }: { params: Promise<{ slug: str
                       </p>
                     )
                         })()}
+                        {slug === 'professormadrid' && section.trim() === '## Links' && (
+                          <div style={{ marginTop: '8px', marginBottom: '16px' }}>
+                            <ProfessorMadridLinks />
+                          </div>
+                        )}
                         {slug === 'professormadrid' && section.trim() === '## Traction' && experience.metrics && (
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-3" style={{ marginTop: '8px', marginBottom: '16px' }}>
                             {experience.metrics

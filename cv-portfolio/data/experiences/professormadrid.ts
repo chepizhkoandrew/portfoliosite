@@ -80,7 +80,5 @@ I built it alone, from the first commit in March 2026 to the App Store release i
 ## Traction
 
 ## Links
-
-[professormadrid.com](https://professormadrid.com) · [App Store](https://apps.apple.com/app/id6782026883)
   `,
 }
